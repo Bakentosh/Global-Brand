@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GB // Здесь живут наши бренды</title>
+  <script src="https://tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <style>
+    @import url('https://googleapis.com');
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .train-scroll::-webkit-scrollbar { height: 6px; }
+    .train-scroll::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-[#0A0A0A] dark:text-white transition-colors duration-300">
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-50 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-[#0A0A0A]/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <!-- Твой логотип-капля GB примитивами -->
+        <svg width="24" height="24" viewBox="0 0 100 100" class="fill-current">
+          <path d="M50 5 C50 5 15 48 15 70 C15 88 31 95 50 95 C69 95 85 88 85 70 C85 48 50 5 50 5 Z M50 85 C36 85 26 78 26 67 C26 53 50 22 50 22 L50 85 Z"/>
+        </svg>
+        <span class="font-bold tracking-widest text-sm">GB PORTAL</span>
+      </div>
+
+      <!-- Переключатель ролей -->
+      <div class="hidden md:flex items-center border border-neutral-300 dark:border-neutral-700 p-0.5 rounded">
+        <button onclick="setRole('distributor')" id="r-distributor" class="r-btn px-3 py-1 text-xs font-medium rounded-sm">Дистрибьютор</button>
+        <button onclick="setRole('marketing')" id="r-marketing" class="r-btn px-3 py-1 text-xs font-medium rounded-sm">Маркетинг</button>
+        <button onclick="setRole('production')" id="r-production" class="r-btn px-3 py-1 text-xs font-medium rounded-sm">Производство</button>
+      </div>
+
+      <button onclick="document.documentElement.classList.toggle('dark')" class="px-3 py-1 text-xs border border-neutral-300 dark:border-neutral-700 rounded hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition">
+        Ч/Б Инверсия
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO-ЭКРАН С ЛАПТОПОМ -->
+  <section class="max-w-7xl mx-auto px-4 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-5 space-y-5">
+      <div class="inline-block px-2.5 py-1 text-xs mono border border-neutral-300 dark:border-neutral-700">ЕДИНЫЙ АРХИВ ХОЛДИНГА</div>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight">Здесь живут наши бренды</h1>
+      <p class="text-sm md:text-base text-neutral-600 dark:text-neutral-400">
+        Исходники, гайды, рендеры и паспорта SKU в одном защищённом контуре. Прокрутите вниз, чтобы открыть витрину портфеля.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#catalog" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black">Открыть базу ↓</a>
+        <div class="px-4 py-2.5 text-xs mono border border-neutral-300 dark:border-neutral-800">114 ТМ • 3 РОЛИ</div>
+      </div>
+    </div>
+
+    <!-- Мокап лаптопа примитивами -->
+    <div class="lg:col-span-7">
+      <div class="mx-auto max-w-xl">
+        <div class="border-2 border-neutral-800 dark:border-neutral-300 rounded-t-xl bg-neutral-950 text-white p-6 md:p-10 aspect-[16/10] flex flex-col justify-between relative overflow-hidden">
+          <div class="flex justify-between items-center text-xs mono text-neutral-400">
+            <span>GB // BRAND SYSTEM</span>
+            <span>2026</span>
+          </div>
+          <div class="my-auto flex items-center gap-5">
+            <svg width="64" height="64" viewBox="0 0 100 100" class="fill-white shrink-0">
+              <path d="M50 5 C50 5 15 48 15 70 C15 88 31 95 50 95 C69 95 85 88 85 70 C85 48 50 5 50 5 Z M50 85 C36 85 26 78 26 67 C26 53 50 22 50 22 L50 85 Z"/>
+            </svg>
+            <div>
+              <div class="text-2xl md:text-3xl font-bold tracking-tight">Our Portals</div>
+              <div class="text-xs text-neutral-400 mt-1">Единый стандарт упаковки, рендеров и техкарт</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-4 border-t border-neutral-800 text-[11px] mono text-neutral-400">
+            <div>01. ВИЗУАЛЫ</div>
+            <div>02. ГАЙДЫ</div>
+            <div>03. SKU ПАСПОРТ</div>
+          </div>
+        </div>
+        <div class="h-3.5 bg-neutral-300 dark:bg-neutral-700 rounded-b-xl mx-[-16px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ПОЯС ДВИГАЮЩИХСЯ ЛОГОТИПОВ (РАЗРЫВ МЕЖДУ ЭКРАНАМИ) -->
+  <div class="border-y border-neutral-200 dark:border-neutral-800 py-4 bg-neutral-100 dark:bg-neutral-950 overflow-hidden">
+    <div class="animate-marquee gap-12 items-center" id="marqueeTrack"></div>
+  </div>
+
+  <!-- 3. НАСЛАИВАЮЩИЕСЯ БЛОКИ ПРИ ПРОКРУТКЕ (STICKY STACK) -->
+  <section class="max-w-5xl mx-auto px-4 py-16 space-y-6" id="stackContainer"></section>
+
+  <!-- 4. «ПОЕЗДА» ВИЗУАЛОВ ВСЕХ БРЕНДОВ КОМПАНИИ -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 py-12 border-t border-neutral-200 dark:border-neutral-800">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Витрина брендов и матрица SKU</h2>
+        <p class="text-xs text-neutral-500 mt-1" id="roleHint">Активная роль: Дистрибьютор</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <input type="text" id="q" oninput="renderTrains()" placeholder="Поиск по бренду или EAN..." class="px-3 py-1.5 text-xs mono border border-neutral-300 dark:border-neutral-700 bg-transparent rounded">
+        <label class="flex items-center gap-2 text-xs cursor-pointer border border-neutral-300 dark:border-neutral-700 px-3 py-1.5 rounded">
+          <input type="checkbox" id="showArch" onchange="renderTrains()" class="accent-black dark:accent-white">
+          <span>Архив (50+)</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="trainsContainer" class="space-y-12"></div>
+  </section>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 px-4 py-2.5 text-xs mono bg-black text-white dark:bg-white dark:text-black border border-neutral-500 z-50"></div>
+
+  <script src="data.js"></script>
+  <script>
+    let role = 'distributor';
+
+    function shapeSVG(kind) {
+      const map = {
+        bottle: '<rect x="88" y="18" width="24" height="22" fill="currentColor"/><path d="M80 40 L120 40 L128 65 L128 145 L72 145 L72 65 Z" fill="none" stroke="currentColor" stroke-width="3"/>',
+        glass: '<polygon points="65,30 135,30 115,95 85,95" fill="none" stroke="currentColor" stroke-width="3"/><line x1="100" y1="95" x2="100" y2="145" stroke="currentColor" stroke-width="3"/><line x1="75" y1="145" x2="125" y2="145" stroke="currentColor" stroke-width="3"/>',
+        doc: '<rect x="65" y="25" width="70" height="115" fill="none" stroke="currentColor" stroke-width="3"/><line x1="80" y1="50" x2="120" y2="50" stroke="currentColor" stroke-width="3"/><line x1="80" y1="75" x2="110" y2="75" stroke="currentColor" stroke-width="2"/>',
+        grid: '<rect x="60" y="30" width="35" height="35" fill="none" stroke="currentColor" stroke-width="3"/><rect x="105" y="30" width="35" height="35" fill="currentColor" opacity="0.2"/><rect x="60" y="80" width="35" height="35" fill="currentColor" opacity="0.2"/><rect x="105" y="80" width="35" height="35" fill="none" stroke="currentColor" stroke-width="3"/>'
+      };
+      return `<svg viewBox="0 0 200 165" class="w-full h-36 border-b border-neutral-200 dark:border-neutral-800 p-2">${map[kind] || map.bottle}</svg>`;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.innerText = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function setRole(r) {
+      role = r;
+      document.querySelectorAll('.r-btn').forEach(b => b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black'));
+      document.getElementById('r-' + r).classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black');
+      const labels = { distributor: 'Дистрибьютор (Фото, прайсы, сертификаты)', marketing: 'Маркетинг (KV, брендбуки, меню)', production: 'Производство (Дилайны .AI и чертежи)' };
+      document.getElementById('roleHint').innerText = 'Активная роль: ' + labels[r];
+      renderTrains();
+    }
+
+    // Рендер бегущей строки логотипов
+    const track = document.getElementById('marqueeTrack');
+    const logos = [...PORTAL_DATA.ticker, ...PORTAL_DATA.ticker];
+    track.innerHTML = logos.map(name => `
+      <div class="flex items-center gap-3 px-4 font-bold tracking-widest text-sm mono opacity-80">
+        <span class="w-2 h-2 bg-current inline-block"></span><span>${name}</span>
+      </div>
+    `).join('');
+
+    // Рендер наслаивающихся блоков при скролле
+    document.getElementById('stackContainer').innerHTML = PORTAL_DATA.stackSections.map((s, idx) => `
+      <div class="sticky top-20 p-6 md:p-8 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#0F0F0F] shadow-lg" style="z-index:${10 + idx}">
+        <div class="flex justify-between items-center text-xs mono text-neutral-500 mb-3">
+          <span>${s.num}</span>
+          <span class="px-2 py-0.5 border border-current">${s.tag}</span>
