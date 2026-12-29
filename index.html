@@ -1,134 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GB PORTAL // Здесь живут наши бренды</title>
+<link rel="stylesheet" href="https://googleapis.com">
 <style>
-  :root { --bg: #0A0A0A; --card: #121212; --txt: #FFFFFF; --mut: #888888; --brd: #262626; --inv-bg: #FFFFFF; --inv-txt: #0A0A0A; }
-  body.light { --bg: #F7F7F7; --card: #FFFFFF; --txt: #0A0A0A; --mut: #666666; --brd: #DCDCDC; --inv-bg: #0A0A0A; --inv-txt: #FFFFFF; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--txt); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: 0.25s; overflow-x: hidden; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-  header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--brd); }
-  .nav { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 2px; font-size: 14px; }
-  .roles { display: flex; border: 1px solid var(--brd); border-radius: 4px; padding: 2px; }
-  .r-btn { background: transparent; color: var(--txt); border: none; padding: 6px 12px; font-size: 12px; cursor: pointer; border-radius: 3px; }
-  .r-btn.active { background: var(--inv-bg); color: var(--inv-txt); font-weight: 600; }
-  .btn-out { background: transparent; color: var(--txt); border: 1px solid var(--brd); padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; }
-  .btn-out:hover { background: var(--inv-bg); color: var(--inv-txt); }
-  .hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; padding: 60px 20px; align-items: center; }
-  @media (max-width: 850px) { .hero { grid-template-columns: 1fr; } .roles { display: none; } }
-  .tag { display: inline-block; font-size: 11px; padding: 4px 10px; border: 1px solid var(--brd); margin-bottom: 16px; }
-  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
-  .hero p { color: var(--mut); font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
-  .btn-main { display: inline-block; background: var(--inv-bg); color: var(--inv-txt); text-decoration: none; padding: 12px 22px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
-  .laptop { border: 2px solid var(--txt); border-radius: 12px 12px 0 0; background: #050505; color: #FFF; padding: 28px; aspect-ratio: 16/10; display: flex; flex-direction: column; justify-content: space-between; }
-  .laptop-base { height: 14px; background: var(--mut); border-radius: 0 0 12px 12px; margin: 0 -16px; }
-  .marquee-wrap { border-top: 1px solid var(--brd); border-bottom: 1px solid var(--brd); padding: 16px 0; overflow: hidden; background: var(--card); }
-  .marquee { display: flex; width: max-content; gap: 48px; animation: scroll 25s linear infinite; }
-  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-  .stack-sec { max-width: 900px; margin: 60px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
-  .stack-card { position: sticky; top: 80px; background: var(--card); border: 1px solid var(--brd); padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-  .cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 40px 0 24px; border-top: 1px solid var(--brd); }
-  .inp { background: var(--card); color: var(--txt); border: 1px solid var(--brd); padding: 8px 12px; font-size: 12px; border-radius: 4px; }
-  .train-row { margin-bottom: 44px; }
-  .train-title { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
-  .train-track { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; }
-  .sku-card { min-width: 265px; max-width: 265px; background: var(--card); border: 1px solid var(--brd); display: flex; flex-direction: column; justify-content: space-between; }
-  .sku-card.empty { border-style: dashed; }
-  .sku-body { padding: 14px; }
-  .sku-foot { padding: 10px 14px; border-top: 1px solid var(--brd); display: flex; justify-content: space-between; align-items: center; }
-  .ic-group { display: flex; gap: 6px; }
-  .ic-btn { background: var(--inv-bg); color: var(--inv-txt); border: none; width: 28px; height: 28px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; }
-  #toast { position: fixed; bottom: 20px; right: 20px; background: var(--inv-bg); color: var(--inv-txt); padding: 12px 18px; font-size: 12px; border: 1px solid var(--brd); display: none; z-index: 100; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0A0A0A;color:#F5F5F5;font-family:Manrope,sans-serif;overflow-x:hidden}
+  button{font:inherit;cursor:pointer;border:0;min-height:42px}
+  .btn{position:relative;overflow:hidden;border-radius:999px;padding:0 22px;font-weight:700;font-size:13px;transition:.2s;display:inline-flex;align-items:center;justify-content:center}
+  .btn:hover{transform:translateY(-2px)}
+  .g{border:1px solid #F5F5F5;background:transparent;color:#F5F5F5}
+  .g:hover{background:#F5F5F5;color:#0A0A0A}
+  .de{background:#F5F5F5;color:#0A0A0A;border:1px solid #F5F5F5}
+  .de:hover{background:#0A0A0A;color:#F5F5F5}
+  /* Шапка и мега-меню */
+  .hd{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 4%;background:#0A0A0A;color:#F5F5F5;border-bottom:1px solid #262626;transition:.25s}
+  .hd:hover,.hd:focus-within{background:#F5F5F5;color:#0A0A0A}
+  .hd:hover .g,.hd:focus-within .g{border-color:#0A0A0A;color:#0A0A0A}
+  .hd:hover .g:hover{background:#0A0A0A;color:#F5F5F5}
+  .hd:hover .de,.hd:focus-within .de{background:#0A0A0A;color:#F5F5F5}
+  .item{position:relative;display:flex;align-items:center;min-height:52px}
+  .top{background:none;color:inherit;border-radius:999px;padding:0 16px;font-weight:600;font-size:14px}
+  .item:hover>.top{background:#E2E2E2;color:#0A0A0A}
+  .drop{position:absolute;top:100%;left:0;padding-top:8px;color:#0A0A0A;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+  .item:hover>.drop,.item:focus-within>.drop{opacity:1;visibility:visible;transform:none}
+  .mega{width:min(92vw,860px)}
+  .small{left:auto;right:0;width:210px}
+  .box{background:#F5F5F5;border:1px solid #0A0A0A;border-radius:8px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .small .box{padding:8px;display:flex;flex-direction:column}
+  .row{display:flex;align-items:center;min-height:40px;padding:0 12px;background:none;color:#0A0A0A;border-radius:6px;text-align:left;width:100%}
+  button.row:hover{background:#E2E2E2}
+  /* Hero + Лаптоп */
+  .hero{min-height:84vh;padding:48px 4% 32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .hero-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center;flex:1}
+  .h-left{flex:1 1 340px;display:flex;flex-direction:column;gap:20px}
+  .h-title{font:400 clamp(38px,5vw,56px)/1.1 'PT Serif',serif}
+  .h-right{flex:1.6 1 460px}
+  .laptop-scr{border:2px solid #F5F5F5;border-radius:14px 14px 0 0;background:#111;padding:6%;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .laptop-base{height:14px;background:#D4D4D4;border-radius:0 0 12px 12px;margin:0 -14px}
+  .cursor{display:inline-flex;align-items:center;gap:4px;animation:move 4s ease-in-out infinite alternate}
+  @keyframes move{to{transform:translate(70px,14px)}}
+  /* Пояс двигающихся логотипов */
+  .belt{border-top:1px solid #2A2A2A;border-bottom:1px solid #2A2A2A;background:#F5F5F5;color:#0A0A0A;padding:18px 0;overflow:hidden}
+  .belt-track{display:flex;width:max-content;gap:56px;animation:marq 24s linear infinite}
+  .belt-track:hover{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  /* Наслаивающиеся блоки при скролле */
+  .stack-wrap{position:relative;background:#0A0A0A}
+  .stack-card{position:sticky;top:68px;min-height:72vh;padding:56px 6%;border-top:1px solid #333;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 -20px 40px rgba(0,0,0,.75)}
+  .sc-dark{background:#0E0E0E;color:#F5F5F5}
+  .sc-light{background:#F5F5F5;color:#0A0A0A}
+  /* Поезда визуалов */
+  .trains-sec{background:#0A0A0A;color:#F5F5F5;padding:64px 4%;border-top:1px solid #262626}
+  .train-block{margin-bottom:54px}
+  .train-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+  .train-row{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px}
+  .train-row::-webkit-scrollbar{height:6px}
+  .train-row::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+  .tile{min-width:250px;max-width:250px;background:#121212;border:1px solid #2A2A2A;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.25s}
+  .tile:hover{transform:translateY(-5px);border-color:#F5F5F5}
+  .art-box{height:160px;border-radius:10px;background:#1A1A1A;display:flex;align-items:center;justify-content:center;border:1px solid #262626}
+  .bottle{width:46px;height:124px;border-radius:20px 20px 6px 6px;border:2px solid #F5F5F5;position:relative;transition:.35s}
+  .bottle::before{content:"";position:absolute;top:-14px;left:13px;width:16px;height:14px;background:#F5F5F5}
+  .tile:hover .bottle{transform:rotate(-5deg) scale(1.06)}
+  .vol-btn{padding:0 16px;min-height:36px;border-radius:999px;font-size:12px;font-weight:700;background:#1A1A1A;color:#F5F5F5;border:1px solid #333}
+  .vol-btn.on{background:#F5F5F5;color:#0A0A0A;border-color:#F5F5F5}
+  #toast{position:fixed;bottom:20px;right:20px;background:#F5F5F5;color:#0A0A0A;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:700;display:none;z-index:100}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <div class="brand-logo">
-      <svg width="22" height="22" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5 C50 5 15 48 15 70 C15 88 31 95 50 95 C69 95 85 88 85 70 C85 48 50 5 50 5 Z M50 85 C36 85 26 78 26 67 C26 53 50 22 50 22 L50 85 Z"/></svg>
-      <span>GB PORTAL</span>
-    </div>
-    <div class="roles">
-      <button class="r-btn active" id="r-distributor" onclick="setRole('distributor')">Дистрибьютор</button>
-      <button class="r-btn" id="r-marketing" onclick="setRole('marketing')">Маркетинг</button>
-      <button class="r-btn" id="r-production" onclick="setRole('production')">Производство</button>
-    </div>
-    <button class="btn-out" onclick="document.body.classList.toggle('light')">Ч/Б Инверсия</button>
+<header class="hd">
+  <div style="display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px">
+    <!-- Твоя капля GB -->
+    <svg width="28" height="28" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5 C50 5 15 48 15 70 C15 88 31 95 50 95 C69 95 85 88 85 70 C85 48 50 5 50 5 Z M50 85 C36 85 26 78 26 67 C26 53 50 22 50 22 L50 85 Z"/></svg>
+    <span>GB</span>
   </div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px;flex:1;margin-left:16px">
+    <div class="item"><button class="top">Бренды ▾</button>
+      <div class="drop mega"><div class="box" style="display:flex;flex-wrap:wrap;gap:28px">
+        <div style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px"><span style="color:#666;font-size:12px">Бренды</span><div style="font:400 28px 'PT Serif',serif">Наши бренды</div><div style="font-size:13px">Все бренды холдинга в одном разделе.</div><a href="#trains" class="btn de" style="margin-top:auto;text-decoration:none">Обзор раздела</a></div>
+        <div style="flex:2 1 320px;border-left:1px solid #CCC;padding-left:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><strong>XAOMA</strong><div style="color:#666;font-size:13px">Линейки и упаковка</div></div>
+          <div><strong>Qulan</strong><div style="color:#666;font-size:13px">Материалы бренда</div></div>
+          <div><strong>Kyzylzhar</strong><div style="color:#666;font-size:13px">Материалы бренда</div></div>
+          <div><strong>Green Steppe</strong><div style="color:#666;font-size:13px">Материалы бренда</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="item"><button class="top">Материалы ▾</button>
+      <div class="drop mega"><div class="box" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+        <div><strong>Каталоги</strong><div style="color:#666;font-size:13px">Действующие версии</div></div>
+        <div><strong>Прайсы</strong><div style="color:#666;font-size:13px">По рынкам</div></div>
+        <div><strong>Пакшоты</strong><div style="color:#666;font-size:13px">С фоном и без</div></div>
+        <div><strong>Брендбуки</strong><div style="color:#666;font-size:13px">Правила брендов</div></div>
+      </div></div>
+    </div>
+    <div class="item"><button class="top">Партнёрам ▾</button>
+      <div class="drop small"><div class="box"><span class="row">Буклеты</span><span class="row">Брошюры</span><span class="row">Логотипы</span></div></div>
+    </div>
+    <div class="item"><button class="top">Ресурсы ▾</button>
+      <div class="drop small"><div class="box"><span class="row">Шаблоны</span><span class="row">Гайдлайны</span><span class="row">Календари</span></div></div>
+    </div>
+  </div>
+  <div class="item"><button class="btn g">Войти (<span id="curRole">Дизайнер</span>) ▾</button>
+    <div class="drop small"><div class="box">
+      <button class="row" onclick="setRole('Дизайнер')">Дизайнер</button>
+      <button class="row" onclick="setRole('Маркетолог')">Маркетолог</button>
+      <button class="row" onclick="setRole('Топ-менеджер')">Топ-менеджер</button>
+      <button class="row" onclick="setRole('Дистрибьютор')">Дистрибьютор</button>
+    </div></div>
+  </div>
+  <a href="#trains" class="btn de" style="text-decoration:none">Демо</a>
 </header>
 
-<section class="wrap hero">
-  <div>
-    <div class="tag mono">ЕДИНЫЙ АРХИВ ХОЛДИНГА</div>
-    <h1>Здесь живут наши бренды</h1>
-    <p>Исходники, гайды, рендеры и паспорта SKU в одном защищённом контуре. Прокрутите вниз, чтобы открыть витрину портфеля.</p>
-    <a href="#catalog" class="btn-main">ОТКРЫТЬ БАЗУ ↓</a>
-  </div>
-  <div>
-    <div class="laptop">
-      <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:#888;"><span>GB // BRAND SYSTEM</span><span>2026</span></div>
-      <div style="display:flex;align-items:center;gap:20px;">
-        <svg width="60" height="60" viewBox="0 0 100 100" fill="#FFF"><path d="M50 5 C50 5 15 48 15 70 C15 88 31 95 50 95 C69 95 85 88 85 70 C85 48 50 5 50 5 Z M50 85 C36 85 26 78 26 67 C26 53 50 22 50 22 L50 85 Z"/></svg>
-        <div><div style="font-size:28px;font-weight:700;">Our Portals</div><div style="font-size:13px;color:#999;margin-top:4px;">Единый стандарт упаковки, рендеров и техкарт</div></div>
-      </div>
-      <div class="mono" style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #222;padding-top:12px;font-size:11px;color:#888;">
-        <div>01. ВИЗУАЛЫ</div><div>02. ГАЙДЫ</div><div>03. SKU ПАСПОРТ</div>
+<!-- 1. ЗАСТАВКА С ЛАПТОПОМ -->
+<main class="hero">
+  <div class="hero-grid">
+    <div class="h-left">
+      <span style="color:#888;font-size:16px">Бренд-портал</span>
+      <h1 class="h-title">Здесь живут наши бренды</h1>
+      <p>Гайдлайны, материалы и шаблоны в одном месте. Для тех, кто ими пользуется каждый день.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a href="#stack" class="btn de" style="text-decoration:none">Книга Демо</a>
+        <a href="#trains" class="btn g" style="text-decoration:none">Смотреть порталы GB</a>
       </div>
     </div>
-    <div class="laptop-base"></div>
+    <div class="h-right">
+      <div class="laptop-scr">
+        <div style="font-size:clamp(28px,4.5vw,64px);line-height:1.05;font-weight:700">Наши<br>порталы</div>
+        <div class="cursor" style="margin:10px 0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFF"><path d="M2 2l20 8-9 3-3 9z"/></svg>
+          <span style="background:#FFF;color:#0A0A0A;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:700">Ваше имя</span>
+        </div>
+        <div style="font-size:clamp(14px,2vw,26px);color:#BBB">Мы создаём бренды, которые узнают</div>
+      </div>
+      <div class="laptop-base"></div>
+    </div>
+  </div>
+  <div style="align-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:28px;background:#F5F5F5;color:#0A0A0A;border-radius:8px;padding:16px 24px;font-weight:700;font-size:13px">
+    <span style="color:#777">Продукт</span><span>Обзор</span><span>Гайдлайны</span><span>Файлы</span><span>Шаблоны</span><span>Аналитика</span>
+  </div>
+</main>
+
+<!-- 2. ПОЯС ДВИГАЮЩИХСЯ ЛОГОТИПОВ -->
+<div class="belt"><div class="belt-track" id="beltTrack"></div></div>
+
+<!-- 3. НАСЛАИВАЮЩИЕСЯ БЛОКИ ПРИ ПРОКРУТКЕ -->
+<section id="stack" class="stack-wrap">
+  <div class="stack-card sc-dark" style="z-index:1">
+    <span style="font-size:12px;letter-spacing:2px;color:#888">01 / ВИТРИНА И ПОРТФЕЛЬ</span>
+    <div><h2 style="font:700 clamp(28px,4vw,46px)/1.15 Unbounded,sans-serif;max-width:780px">Единый стандарт для всех брендов холдинга</h2><p style="color:#AAA;max-width:600px;margin-top:16px">XAOMA, Qulan, Kyzylzhar, Green Steppe и пилот XAOMA Zerenda собраны в единую матрицу объёмов и материалов.</p></div>
+    <div style="font-size:13px;color:#888">Прокрутите ниже ↓</div>
+  </div>
+  <div class="stack-card sc-light" style="z-index:2">
+    <span style="font-size:12px;letter-spacing:2px;color:#666">02 / РОЛИ И ЗАЩИТА</span>
+    <div><h2 style="font:700 clamp(28px,4vw,46px)/1.15 Unbounded,sans-serif;max-width:780px">У каждого своя зона доступа</h2><p style="color:#444;max-width:600px;margin-top:16px">Дизайнер загружает исходники, маркетолог забирает брендбуки и KV, топ-менеджер видит витрину, дистрибьютор скачивает только утверждённые файлы.</p></div>
+    <div style="font-size:13px;color:#666">Прокрутите к витрине брендов ↓</div>
   </div>
 </section>
 
-<div class="marquee-wrap"><div class="marquee mono" id="mTrack"></div></div>
-<section class="stack-sec" id="sBox"></section>
-
-<section id="catalog" class="wrap">
-  <div class="cat-head">
-    <div><h2 style="font-size:24px;">Витрина брендов и матрица SKU</h2><div id="rHint" style="font-size:12px;color:var(--mut);margin-top:4px;"></div></div>
-    <div style="display:flex;gap:10px;align-items:center;">
-      <input type="text" id="q" class="inp mono" oninput="render()" placeholder="Поиск по бренду или EAN...">
-      <label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="arch" onchange="render()"> Архив (50+)</label>
-    </div>
+<!-- 4. «ПОЕЗДА» ВИЗУАЛОВ ВСЕХ БРЕНДОВ -->
+<section id="trains" class="trains-sec">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px">
+    <div><h2 style="font:700 32px/1.2 Unbounded,sans-serif">Витрина брендов</h2><p id="roleNote" style="color:#888;font-size:14px;margin-top:6px">Роль: Дизайнер — полный доступ и загрузка</p></div>
+    <div id="volBar" style="display:flex;gap:8px;flex-wrap:wrap"></div>
   </div>
-  <div id="tBox"></div>
+  <div id="trainsBox"></div>
 </section>
 
-<div id="toast" class="mono"></div>
-<script src="data.js"></script>
+<div id="toast"></div>
 <script>
-let role = 'distributor';
-function svgPic(k) {
-  const m = {
-    bottle: '<rect x="88" y="18" width="24" height="22" fill="currentColor"/><path d="M80 40 L120 40 L128 65 L128 145 L72 145 L72 65 Z" fill="none" stroke="currentColor" stroke-width="3"/>',
-    glass: '<polygon points="65,30 135,30 115,95 85,95" fill="none" stroke="currentColor" stroke-width="3"/><line x1="100" y1="95" x2="100" y2="145" stroke="currentColor" stroke-width="3"/><line x1="75" y1="145" x2="125" y2="145" stroke="currentColor" stroke-width="3"/>',
-    doc: '<rect x="65" y="25" width="70" height="115" fill="none" stroke="currentColor" stroke-width="3"/><line x1="80" y1="50" x2="120" y2="50" stroke="currentColor" stroke-width="3"/>',
-    grid: '<rect x="60" y="30" width="35" height="35" fill="none" stroke="currentColor" stroke-width="3"/><rect x="105" y="30" width="35" height="35" fill="currentColor" opacity="0.25"/><rect x="60" y="80" width="35" height="35" fill="currentColor" opacity="0.25"/><rect x="105" y="80" width="35" height="35" fill="none" stroke="currentColor" stroke-width="3"/>'
-  };
-  return `<svg viewBox="0 0 200 165" style="width:100%;height:145px;border-bottom:1px solid var(--brd);padding:10px;">${m[k]||m.bottle}</svg>`;
+let role = 'Дизайнер', vol = '500';
+const brands = ['XAOMA', 'QULAN', 'KYZYLZHAR', 'GREEN STEPPE', 'XAOMA ZERENDA', 'GB HOLDING'];
+document.getElementById('beltTrack').innerHTML = [...brands, ...brands, ...brands].map(b =>
+  `<div style="display:flex;align-items:center;gap:10px;font:700 18px Unbounded,sans-serif;letter-spacing:1px"><span style="width:10px;height:10px;background:#0A0A0A;display:inline-block"></span>${b}</div>`
+).join('');
+
+const trains = [
+  { name: 'XAOMA Zerenda', sub: 'Пилотная линейка • Объём: ' , items: ['Фронт-этикетка (front)', 'Контр-этикетка (back_AZ)', 'Коробка (box)', 'Документы (docs)', 'Пакшот (packshot)', 'Промо (promo)'] },
+  { name: 'Qulan', sub: 'Материалы бренда • Объём: ', items: ['Пакшот линейки', 'Брендбук Qulan', 'Буклет для партнёров', 'Логотип (Вектор)', 'Прайс-лист рынка'] },
+  { name: 'Kyzylzhar & Green Steppe', sub: 'Портфель холдинга • Объём: ', items: ['Kyzylzhar Key Visual', 'Green Steppe Пакшот', 'Брошюра дистрибьютора', 'Сводный каталог 2026', 'POSM и планограмма'] }
+];
+
+function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+function setRole(r){
+  role = r; document.getElementById('curRole').innerText = r;
+  document.getElementById('roleNote').innerText = r === 'Дистрибьютор' ? 'Роль: Дистрибьютор — доступно только скачивание утверждённых файлов' : `Роль: ${r} — полный доступ к материалам`;
+  render();
 }
-function toast(t) { const el=document.getElementById('toast'); el.innerText=t; el.style.display='block'; setTimeout(()=>el.style.display='none',2600); }
-function setRole(r) {
-  role=r; document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('r-'+r).classList.add('active');
-  const h={distributor:'Активная роль: Дистрибьютор (Фото, прайсы, сертификаты)',marketing:'Активная роль: Маркетинг (KV, брендбуки, меню)',production:'Активная роль: Производство (Дилайны .AI и чертежи)'};
-  document.getElementById('rHint').innerText=h[r]; render();
+function setVol(v){ vol = v; render(); }
+
+function render(){
+  document.getElementById('volBar').innerHTML = ['200','500','700','1000'].map(v =>
+    `<button class="vol-btn ${vol===v?'on':''}" onclick="setVol('${v}')">${v} мл</button>`
+  ).join('');
+
+  document.getElementById('trainsBox').innerHTML = trains.map(tr => `
+    <div class="train-block">
+      <div class="train-head">
+        <div><h3 style="font:700 22px Unbounded,sans-serif">${tr.name}</h3><span style="color:#888;font-size:13px">${tr.sub}${vol} мл</span></div>
+        <span style="font-size:12px;color:#888">Поезд визуалов →</span>
+      </div>
+      <div class="train-row">
+        ${tr.items.map((it, idx) => `
+          <article class="tile">
+            <div>
+              <div class="art-box"><div class="bottle" style="width:${38 + (idx%3)*6}px;height:${110 + (idx%2)*16}px"></div></div>
+              <div style="margin-top:14px;font-weight:700;font-size:15px">${it}</div>
+              <div style="color:#888;font-size:12px;margin-top:4px">${tr.name.replace(/\s+/g,'_')}_${vol}_v0${idx+1}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #262626;padding-top:12px">
+              <button class="btn de" style="min-height:34px;padding:0 16px;font-size:12px" onclick="toast('✓ Скачано: ${it} (${vol} мл)')">Скачать</button>
+              <button class="btn g" style="min-height:34px;padding:0 12px;font-size:12px" onclick="navigator.clipboard?.writeText(location.href);toast('🔗 Ссылка скопирована')">🔗</button>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
 }
-document.getElementById('mTrack').innerHTML=[...PORTAL_DATA.ticker,...PORTAL_DATA.ticker].map(n=>`<span style="font-weight:700;letter-spacing:2px;font-size:13px;">◼ ${n}</span>`).join('');
-document.getElementById('sBox').innerHTML=PORTAL_DATA.stackSections.map((s,i)=>`<div class="stack-card" style="z-index:${10+i}"><div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:10px;"><span>${s.num}</span><span style="border:1px solid currentColor;padding:2px 6px;">${s.tag}</span></div><h3 style="font-size:20px;margin-bottom:8px;">${s.title}</h3><p style="font-size:14px;color:var(--mut);">${s.desc}</p></div>`).join('');
-function render() {
-  const q=document.getElementById('q').value.toLowerCase(), arch=document.getElementById('arch').checked;
-  document.getElementById('tBox').innerHTML=PORTAL_DATA.trains.map(tr=>{
-    const cs=tr.items.filter(it=>(arch||it.status!=='archive')&&it.roles.includes(role)&&(tr.brand+' '+it.title+' '+it.ean).toLowerCase().includes(q));
-    if(!cs.length) return '';
-    return `<div class="train-row"><div class="train-title"><div><h3 style="font-size:18px;">${tr.brand}</h3><span style="font-size:12px;color:var(--mut);">${tr.sub}</span></div><span class="mono" style="font-size:11px;color:var(--mut);">Листайте вправо →</span></div><div class="train-track">${cs.map(it=>`<div class="sku-card ${it.status==='empty'?'empty':''}"><div>${svgPic(it.shape)}<div class="sku-body"><div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-bottom:6px;"><span>${it.vol}</span><span>${it.badge}</span></div><div style="font-weight:600;font-size:14px;min-height:38px;">${it.title}</div><div class="mono" style="font-size:11px;color:var(--mut);margin-top:8px;">EAN: ${it.ean}</div></div></div><div class="sku-foot"><span class="mono" style="font-size:11px;color:var(--mut);">${it.id}</span>${it.status==='empty'?'<span class="mono" style="font-size:11px;">СЛОТ</span>':`<div class="ic-group"><button class="ic-btn" onclick="navigator.clipboard?.writeText('${it.url}');toast('🔗 Ссылка скопирована')">🔗</button><a class="ic-btn" href="https://t.me{encodeURIComponent(it.url)}&text=${encodeURIComponent(it.title)}" target="_blank">↗</a><button class="ic-btn" onclick="toast('↓ Скачивание: ${it.title}')">↓</button></div>`}</div></div>`).join('')}</div></div>`;
-  }).join('');
-}
-setRole('distributor');
+render();
 </script>
 </body>
 </html>
